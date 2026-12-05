@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Playlist Sorter</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+  <style>
+    body { background: lavender; }
+    h1, h3 { color: darkviolet; }
+    .box { background: white; color: darkviolet; }
+  </style>
+</head>
+<body>
+<div class="container py-4">
+
+  <h1 class="mb-1">My Playlist Sorter</h1>
+  <p class="text-muted mb-4">Sort and label your music playlist using JavaScript array methods!</p>
+
+  <!-- TOPIC 1 & 2: sort() and reverse() -->
+  <div class="card mb-4">
+    <div class="card-body">
+      <h3 class="card-title">Song Names</h3>
+      <button class="btn btn-primary mr-2" onclick="sortAZ()">Sort A to Z</button>
+      <button class="btn btn-primary" onclick="sortZA()">Sort Z to A</button>
+      <div id="nameResult" class="box p-3 mt-3 rounded"></div>
+    </div>
+  </div>
+
+  <!-- TOPIC 3: sort() with compare function -->
+  <div class="card mb-4">
+    <div class="card-body">
+      <h3 class="card-title">Play Counts</h3>
+      <button class="btn btn-primary mr-2" onclick="sortLeast()">Least Played First</button>
+      <button class="btn btn-primary" onclick="sortMost()">Most Played First</button>
+      <div id="countResult" class="box p-3 mt-3 rounded"></div>
+    </div>
+  </div>
+
+  <!-- TOPIC 4: map() -->
+  <div class="card mb-4">
+    <div class="card-body">
+      <h3 class="card-title">Label Every Play Count</h3>
+      <button class="btn btn-primary" onclick="addLabel()">Add Plays Label</button>
+      <div id="labelResult" class="box p-3 mt-3 rounded"></div>
+    </div>
+  </div>
+
+</div>
+<script>
+  var songs = ["Zoom", "Bounce", "Glow", "Rush", "Spark"];   // TOPIC 1 & 2
+  var plays = [320, 85, 210, 50, 175];                        // TOPIC 3
+
+  document.getElementById("nameResult").innerHTML  = "Songs: " + songs;
+  document.getElementById("countResult").innerHTML = "Plays: " + plays;
+  document.getElementById("labelResult").innerHTML = "Press the button above!";
+
+  function sortAZ() {
+    songs.sort(); 
+    document.getElementById("nameResult").innerHTML = "A to Z: " + songs; 
+  }
+
+  // TODO: Complete the following functions to sort the songs and plays, and to add a label to each play count.
+  function sortZA() { 
+songs.sort().reverse();
+    document.getElementById("nameResult").innerHTML = "Z to A: " + songs; 
+  }
+
+
+  function sortLeast() { 
+plays.sort(function(a,b){return a-b;});
+    document.getElementById("countResult").innerHTML = "Least Played First: " + plays;
+  }
+
+
+  function sortMost()  { 
+plays.sort(function(a,b){return b-a;});
+    document.getElementById("countResult").innerHTML = "Most Played First: " + plays;
+  }
+
+
+  function addLabel()  { 
+    var l = plays.map(function(c){return c+" plays";}); 
+    document.getElementById("labelResult").innerHTML = "Labelled: " + l;
+
+  }
+
+</script>
+</body>
+</html>
