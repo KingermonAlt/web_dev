@@ -8,7 +8,41 @@
 <p id="before"></p>
 <p id="after"></p>
 <script>
-// Write your JavaScript code here
+// Create and display a profile object
+const profile = {
+  name: "Alex",
+  age: 20,
+  course: "Web Development"
+};
+
+document.getElementById("profile").textContent =
+  `Name: ${profile.name}, Age: ${profile.age}, Course: ${profile.course}`;
+
+// Create and display a nested pet object
+const pet = {
+  name: "Buddy",
+  type: "Dog",
+  age: 3
+};
+
+document.getElementById("pet").textContent =
+  `Pet: ${pet.name}, Type: ${pet.type}, Age: ${pet.age}`;
+
+// Create an array of favourite colours
+const favouriteColours = ["Blue", "Green", "Purple"];
+
+document.getElementById("favcolor").textContent =
+  `Favourite colours: ${favouriteColours.join(", ")}`;
+
+// Show the array before and after a change
+const before = [...favouriteColours];
+favouriteColours.push("Orange");
+const after = [...favouriteColours];
+
+document.getElementById("before").textContent =
+  `Before: ${before.join(", ")}`;
+document.getElementById("after").textContent =
+  `After adding Orange: ${after.join(", ")}`;
 </script>
 </body>
 </html>
