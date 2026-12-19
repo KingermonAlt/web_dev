@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lucky Draw</title>
+  <style>
+    :root { --navy:#18266b; --purple:#7559c5; --ink:#20243a; }
+    * { box-sizing:border-box; }
+    body {
+      min-height:100vh; margin:0; display:grid; place-items:center;
+      font-family:Arial,sans-serif; color:var(--ink);
+      background:radial-gradient(circle at 15% 20%,rgba(255,200,87,.35),transparent 22%),radial-gradient(circle at 85% 80%,rgba(117,89,197,.25),transparent 25%),linear-gradient(135deg,#edf7ff,#f7efff);
+    }
+    .card {
+      width:min(420px,calc(100% - 32px)); padding:36px 32px 28px; text-align:center;
+      background:rgba(255,255,255,.92); border:1px solid rgba(24,38,107,.08); border-radius:24px;
+      box-shadow:0 20px 50px rgba(24,38,107,.16); backdrop-filter:blur(10px);
+      animation:cardIn .7s cubic-bezier(.2,.8,.2,1);
+    }
+    h1 { margin:0 0 8px; color:var(--navy); font-size:2.2rem; }
+    .subtitle { margin:0 0 22px; color:#666b82; }
+    .field { margin:12px 0; }
+    input {
+      width:100%; padding:13px 15px; color:var(--ink); background:white;
+      border:2px solid #dce1f2; border-radius:12px; outline:none;
+      transition:border-color .2s,box-shadow .2s,transform .2s;
+    }
+    input:focus { border-color:var(--purple); box-shadow:0 0 0 4px rgba(117,89,197,.12); transform:translateY(-1px); }
+    input.invalid { border-color:#dc4a64; box-shadow:0 0 0 4px rgba(220,74,100,.1); }
+    .message { min-height:20px; margin:5px 2px 0; color:#c52f49; font-size:.86rem; text-align:left; }
+    button {
+      width:100%; margin-top:8px; padding:14px 24px; color:white;
+      background:linear-gradient(135deg,var(--navy),var(--purple)); border:none; border-radius:14px;
+      font-size:1rem; font-weight:bold; cursor:pointer; box-shadow:0 10px 20px rgba(24,38,107,.18);
+      transition:transform .18s,box-shadow .18s;
+    }
+    button:hover { transform:translateY(-2px); box-shadow:0 14px 24px rgba(24,38,107,.24); }
+    button:active { transform:translateY(0) scale(.98); }
+    #result { min-height:28px; margin:18px 0 8px; font-weight:bold; }
+    #result.win { color:#198754; animation:pop .45s ease-out; }
+    #result.lose { color:#b44d62; animation:shake .4s ease-out; }
+    #timer { margin:8px 0 0; color:#9297aa; font-size:.85rem; }
+    .confetti { position:fixed; top:-20px; z-index:10; width:9px; height:15px; border-radius:2px; pointer-events:none; animation:fall 1.8s linear forwards; }
+    @keyframes cardIn { from { opacity:0; transform:translateY(24px) scale(.96); } to { opacity:1; transform:translateY(0) scale(1); } }
+    @keyframes pop { 0% { transform:scale(.7); } 60% { transform:scale(1.08); } 100% { transform:scale(1); } }
+    @keyframes shake { 25% { transform:translateX(-5px); } 50% { transform:translateX(5px); } 75% { transform:translateX(-3px); } }
+    @keyframes fall { to { transform:translateY(110vh) rotate(720deg); opacity:.8; } }
+    @media(max-width:480px) { .card { padding:30px 20px 24px; } }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Lucky Draw</h1>
+    <p class="subtitle">Enter your name and guess a number to win!</p>
+    <div class="field">
+      <input type="text" id="name" placeholder="Your name" autocomplete="name">
+      <p id="msg-name" class="message"></p>
+    </div>
+    <div class="field">
+      <input type="number" id="guess" placeholder="Guess a number (1 to 5)" min="1" max="5">
+      <p id="msg-guess" class="message"></p>
+    </div>
+    <button type="button" onclick="checkForm()">Try My Luck!</button>
+    <p id="result"></p>
+    <p id="timer"></p>
+  </main>
+  <script>
+    var seconds = 0;
+    setInterval(function() {
+      seconds++;
+      document.getElementById("timer").textContent = "You have been here for " + seconds + " second" + (seconds === 1 ? "!" : "s!");
+    }, 1000);
+
+    function checkForm() {
+      var name = document.getElementById("name").value.trim();
+      var guess = document.getElementById("guess").value.trim();
+      var nameInput = document.getElementById("name");
+      var guessInput = document.getElementById("guess");
+      var nameMessage = document.getElementById("msg-name");
+      var guessMessage = document.getElementById("msg-guess");
+      var result = document.getElementById("result");
+      var ok = true;
+
+      nameMessage.textContent = "";
+      guessMessage.textContent = "";
+      result.textContent = "";
+      result.className = "";
+      nameInput.classList.remove("invalid");
+      guessInput.classList.remove("invalid");
+
+      if (name === "") {
+        nameMessage.textContent = "Please enter your name.";
+        nameInput.classList.add("invalid");
+        ok = false;
+      }
+
+      var guessNumber = Number(guess);
+      if (guess === "") {
+        guessMessage.textContent = "Please enter a guess.";
+        guessInput.classList.add("invalid");
+        ok = false;
+      } else if (!Number.isInteger(guessNumber) || guessNumber < 1 || guessNumber > 5) {
+        guessMessage.textContent = "Choose a whole number from 1 to 5.";
+        guessInput.classList.add("invalid");
+        ok = false;
+      }
+
+      if (ok) {
+        var lucky = Math.floor(Math.random() * 5) + 1;
+        if (guessNumber === lucky) {
+          result.textContent = "Congratulations, " + name + "! You won! Lucky number: " + lucky;
+          result.className = "win";
+          createConfetti();
+        } else {
+          result.textContent = "Sorry, " + name + ". You lost! Lucky number: " + lucky;
+          result.className = "lose";
+        }
+      }
+    }
+
+    function createConfetti() {
+      var colors = ["#ffc857","#7559c5","#18266b","#55c2a5","#ef6a8a"];
+      for (var i = 0; i < 45; i++) {
+        var piece = document.createElement("span");
+        piece.className = "confetti";
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDuration = (1.2 + Math.random() * 1.2) + "s";
+        piece.style.animationDelay = (Math.random() * .25) + "s";
+        document.body.appendChild(piece);
+        setTimeout(function(element) { element.remove(); }, 2800, piece);
+      }
+    }
+
+    document.getElementById("name").addEventListener("keydown", function(event) { if (event.key === "Enter") checkForm(); });
+    document.getElementById("guess").addEventListener("keydown", function(event) { if (event.key === "Enter") checkForm(); });
+  </script>
+</body>
+</html>
