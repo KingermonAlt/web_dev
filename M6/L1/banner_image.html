@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#10131d" />
+    <meta name="description" content="A portfolio landing page with a full-width scenic hero banner." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Baloo+Tamma+2:wght@400;500;600;700;800&family=Roboto+Slab:wght@400;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Portfolio | Welcome</title>
+</head>
+<body>
+    <a class="skip-link" href="#about">Skip to content</a>
+    <header class="site-header">
+        <nav class="navigation" aria-label="Main navigation">
+            <a class="brand" href="#about" aria-label="Portfolio home">
+                <span class="brand-mark" aria-hidden="true">C</span>
+                <span>CREATIVE PORTFOLIO</span>
+            </a>
+            <div class="navigation-links">
+                <a class="navigation-link" href="#about">About</a>
+                <a class="navigation-link" href="#focus">Focus</a>
+                <a class="navigation-link navigation-link--button" href="nav.html">Menu demo</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="about" class="main-container" aria-labelledby="hero-title">
+            <div class="hero-content">
+                <p class="eyebrow">A space to create and grow</p>
+                <h1 id="hero-title" class="hero-title">Hello, I'm a <span>creative developer.</span></h1>
+                <p class="hero-copy">
+                    I enjoy turning new ideas into thoughtful experiences on the web.
+                    Take a look around and see what I’m exploring.
+                </p>
+                <div class="button-row">
+                    <a class="button" href="#focus">What I’m learning</a>
+                    <a class="button button--quiet" href="nav.html">About this design</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="focus" class="content-section" aria-labelledby="focus-title">
+            <div class="section-heading">
+                <p class="eyebrow">Curiosity in practice</p>
+                <h2 id="focus-title">Ideas become better with every iteration.</h2>
+                <p>
+                    A few of the building blocks behind a useful, welcoming website.
+                    Swap these descriptions for your own projects and interests.
+                </p>
+            </div>
+            <div class="feature-grid">
+                <article class="feature-card">
+                    <span class="feature-number">01 / Structure</span>
+                    <h3>Clear layouts</h3>
+                    <p>Organize content so visitors can find what they need without friction.</p>
+                </article>
+                <article class="feature-card">
+                    <span class="feature-number">02 / Craft</span>
+                    <h3>Thoughtful details</h3>
+                    <p>Use color, type, and motion to give each page a little personality.</p>
+                </article>
+                <article class="feature-card">
+                    <span class="feature-number">03 / Care</span>
+                    <h3>Built for everyone</h3>
+                    <p>Make the experience work across screen sizes, input methods, and motion preferences.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="contact-section" aria-labelledby="next-step-title">
+            <h2 id="next-step-title">Keep exploring.</h2>
+            <p>This portfolio is a starting point. Make it yours with your own story and work.</p>
+            <a class="button" href="nav.html">Visit the navigation page</a>
+        </section>
+    </main>
+
+    <footer class="page-footer">Made with curiosity and a little bit of code.</footer>
+</body>
+</html>
